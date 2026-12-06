@@ -24,6 +24,8 @@ public class PlatformerMovement : MonoBehaviour
     private Vector3 spawnLocation;
 
     public GameObject sfxPlayer;
+    public GameObject hitSound;
+    public GameObject jumpSound;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -56,6 +58,8 @@ public class PlatformerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space) && (isGrounded || onPlatform))
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            GameObject temp = Instantiate(jumpSound, transform.position, Quaternion.identity);
+            Destroy(temp, 1.0f);
         }
 
         if(transform.position.y < -7)
@@ -87,7 +91,9 @@ public class PlatformerMovement : MonoBehaviour
         else if (collision.gameObject.CompareTag("Enemy") && (isGrounded || onPlatform))
         {
             gettingKnockback = true;
-            if(collision.transform.position.x < transform.position.x)
+            GameObject temp = Instantiate(hitSound, transform.position, Quaternion.identity);
+            Destroy(temp, 1.0f);
+            if (collision.transform.position.x < transform.position.x)
             {
                 rb.linearVelocity = new Vector2(knockbackForce, knockbackForce);
             }

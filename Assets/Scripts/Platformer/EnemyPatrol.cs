@@ -13,6 +13,7 @@ public class EnemyPatrol : MonoBehaviour
     public bool takingDamage = false;
     public bool isDead = false;
 
+    public GameObject deathSound;
     private Transform currentPoint;
 
     void Start()
@@ -57,6 +58,8 @@ public class EnemyPatrol : MonoBehaviour
     public void GotHit()
     {
         animator.Play("enemy_death");
+        GameObject temp = Instantiate(deathSound, transform.position, Quaternion.identity);
+        Destroy(temp, 1.0f);
     }
 
 }
